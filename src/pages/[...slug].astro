@@ -1,0 +1,156 @@
+
+---
+import type { MarkdownInstance } from "astro";
+
+import Layout from "../layouts/Layout.astro";
+import Photo from "../components/Photo.astro";
+import { destinations } from "../data/site";
+
+export function getStaticPaths() {
+
+  const articles = import.meta.glob<
+    MarkdownInstance<Record<string, unknown>>
+  >(
+    "../content/blog/**/*.md",
+    { eager: true }
+  );
+
+  return destinations.map((destination) => {
+
+    const path =
+      `../content/blog/${destination.slug}.md`;
+
+    return {
+      params: {
+        slug: destination.slug,
+      },
+      props: {
+        destination,
+        post: articles[path],
+      },
+    };
+
+  });
+
+}
+
+const { destination, post } = Astro.props;
+
+const Content = post?.Content;
+---
+
+<Layout
+  title={`${destination.city} | Tatsujin Travel`}
+  lang="ja"
+>
+
+  <main class="container">
+
+    <article class="article">
+
+      <div class="article-heading">
+
+        <a href="/#destinations" class="back">
+          ← DESTINATIONS
+        </a>
+
+        <p class="country">
+          {destination.country}
+        </p>
+
+        <h1>{destination.city}</h1>
+
+      </div>
+
+      <Photo
+        src={destination.image}
+        alt={destination.city}
+        ratio="16 / 9"
+      />
+
+      <div class="article-body">
+
+        {
+          Content ? (
+            <Content />
+          ) : (
+            <p>
+              This story is coming soon.
+            </p>
+          )
+        }
+
+      </div>
+
+    </article>
+
+  </main>
+
+</Layout>
+
+<style>
+
+  .article {
+    max-width: 1100px;
+    margin: 50px auto 80px;
+  }
+
+  .article-heading {
+    margin-bottom: 35px;
+  }
+
+  .back {
+    display: inline-block;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 40px;
+  }
+
+  .country {
+    color: var(--muted);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+  }
+
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(3.5rem, 9vw, 7rem);
+    font-weight: 400;
+    letter-spacing: -0.06em;
+    margin: 12px 0 0;
+  }
+
+  .article-body {
+    max-width: 760px;
+    margin: 60px auto;
+    font-size: 1.05rem;
+    line-height: 2;
+  }
+
+  .article-body :global(img) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 30px auto;
+  }
+
+  .article-body :global(h2) {
+    margin-top: 45px;
+    line-height: 1.4;
+  }
+
+  @media (max-width: 700px) {
+
+    .article {
+      margin: 30px auto 50px;
+    }
+
+    .article-body {
+      margin: 30px auto;
+      font-size: 1rem;
+    }
+
+  }
+
+</style>
