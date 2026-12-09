@@ -4,9 +4,25 @@
   "outbound":"Aero Dili · DPS → DIL · 13:25",
   "returnFlight":"",
   "contactUrl":"",
-  "countryPhoto":"",
+  "countryPhoto": "country-coast.jpg",
   "photos": {
-    "departure": [],
+    "departure": [
+      {
+        "file": "day-01/Flightinfo_dnp_dili.jpg",
+        "after": 1,
+        "layout": "wide",
+        "alt": {
+          "en": "Departure board at Bali airport",
+          "ja": "バリ島の空港の出発案内板",
+          "fr": "Tableau des départs à l'aéroport de Bali"
+        },
+        "caption": {
+          "en": "Next stop: Dili.",
+          "ja": "次の目的地はディリ。",
+          "fr": "Prochaine destination : Dili."
+        }
+      }
+    ],
     "flight": [],
     "arrival": [],
     "walk": [],

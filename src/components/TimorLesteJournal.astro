@@ -13,7 +13,13 @@ const root = '/timor-leste/dili/';
 const urls = {en: root, ja: root + 'ja/', fr: root + 'fr/'};
 const alternate = (l:Lang) => new URL(urls[l], Astro.site ?? Astro.url).href;
 const photoRoot = '/images/timor-leste/dili/';
-type Photo = {file:string; layout?:'wide'|'half'; alt:Record<Lang,string>; caption?:Partial<Record<Lang,string>>};
+type Photo = {
+  file: string;
+  after?: number;
+  layout?: 'wide' | 'half';
+  alt: Record<Lang, string>;
+  caption?: Partial<Record<Lang, string>>;
+};
 const photos = settings.photos as Record<string,Photo[]>;
 const contactLabels = {en:'Contact',ja:'お問い合わせ',fr:'Contact'};
 const creditUrl = 'https://commons.wikimedia.org/wiki/File:Jesus_Backside_Beach,_Dili,_East_Timor_(312833939).jpg';
@@ -50,9 +56,62 @@ const segments = (s:string) => s.split(/(\[\d+\])/g).filter(Boolean).map(x=>({va
     <section class="editorial-note"><h2>{t.noteTitle}</h2><p>{t.note}</p>{settings.contactUrl && <a href={settings.contactUrl}>{contactLabels[lang]}</a>}</section>
     <section id="itinerary"><h2>{t.tripTitle}</h2><dl class="trip-grid">{[[t.dateLabel,settings.dates[lang]],[t.outLabel,settings.outbound],[t.returnLabel,settings.returnFlight],[t.stayLabel,settings.hotel]].map(([label,value])=><div><dt>{label}</dt><dd>{value||t.pending}</dd></div>)}</dl></section>
     <section id="day-1" class="journal"><header class="day-heading"><p class="eyebrow">TRAVEL JOURNAL / DAY 01</p><h2>{t.dayTitle}</h2></header>
-      {t.sections.map(s=><section id={s.id} class="chapter"><h3>{s.title}</h3>{s.paragraphs.map(p=><p class="prose">{segments(p).map(x=>x.id?<sup><a href={'#ref-'+x.id}>{x.value}</a></sup>:x.value)}</p>)}
-        {photos[s.id]?.length>0 && <div class="gallery">{photos[s.id].map(p=><figure class={p.layout==='half'?'half':'wide'}><img src={photoRoot+'day-01/'+p.file} alt={p.alt[lang]} loading="lazy" decoding="async"/><figcaption>{p.caption?.[lang]}</figcaption></figure>)}</div>}
-      </section>)}
+      {t.sections.map(s => (
+        <section id={s.id} class="chapter">
+
+          <h3>{s.title}</h3>
+
+          {s.paragraphs.map((paragraph, i) => {
+
+            const group = (photos[s.id] ?? []).filter(
+              photo => (photo.after ?? s.paragraphs.length) === i + 1
+            );
+
+            return (
+              <>
+                <p class="prose">
+                  {segments(paragraph).map(x =>
+                    x.id ? (
+                      <sup>
+                        <a href={'#ref-' + x.id}>{x.value}</a>
+                      </sup>
+                    ) : x.value
+                  )}
+                </p>
+
+                {group.length > 0 && (
+                  <div class="gallery">
+
+                    {group.map(photo => (
+                      <figure class={photo.layout === 'half' ? 'half' : 'wide'}>
+
+                        <img
+                          src={photoRoot + (
+                            photo.file.includes('/')
+                              ? photo.file
+                              : 'day-01/' + photo.file
+                          )}
+                          alt={photo.alt[lang]}
+                          loading="lazy"
+                          decoding="async"
+                        />
+
+                        <figcaption>
+                          {photo.caption?.[lang]}
+                        </figcaption>
+
+                      </figure>
+                    ))}
+
+                  </div>
+                )}
+              </>
+            );
+
+          })}
+
+        </section>
+      ))}
       <p class="next">{t.next}</p>
       <div class="journal-navigation">
         <a href="#contents" class="back-to-contents">
