@@ -1,0 +1,95 @@
+---
+import en from '../data/timor-journal/en.json';
+import ja from '../data/timor-journal/ja.json';
+import fr from '../data/timor-journal/fr.json';
+import settings from '../data/timor-journal/settings.json';
+import sources from '../data/timor-journal/sources.json';
+
+type Lang = 'en' | 'ja' | 'fr';
+interface Props { lang: Lang }
+const {lang} = Astro.props;
+const t = {en,ja,fr}[lang];
+const root = '/timor-leste/dili/';
+const urls = {en: root, ja: root + 'ja/', fr: root + 'fr/'};
+const alternate = (l:Lang) => new URL(urls[l], Astro.site ?? Astro.url).href;
+const photoRoot = '/images/timor-leste/dili/';
+type Photo = {file:string; layout?:'wide'|'half'; alt:Record<Lang,string>; caption?:Partial<Record<Lang,string>>};
+const photos = settings.photos as Record<string,Photo[]>;
+const contactLabels = {en:'Contact',ja:'お問い合わせ',fr:'Contact'};
+const creditUrl = 'https://commons.wikimedia.org/wiki/File:Jesus_Backside_Beach,_Dili,_East_Timor_(312833939).jpg';
+const licenseUrl = 'https://creativecommons.org/licenses/by/2.0/';
+const year = new Date().getFullYear();
+// Split citations into linked reference numbers without injecting raw HTML.
+const segments = (s:string) => s.split(/(\[\d+\])/g).filter(Boolean).map(x=>({value:x,id:/^\[\d+\]$/.test(x)?x.slice(1,-1):null}));
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={t.subtitle} />
+  <title>{t.title} | Tatsujin Travel</title>
+  <link rel="alternate" hreflang="en" href={alternate('en')} />
+  <link rel="alternate" hreflang="ja" href={alternate('ja')} />
+  <link rel="alternate" hreflang="fr" href={alternate('fr')} />
+  <link rel="alternate" hreflang="x-default" href={alternate('en')} />
+</head>
+<body>
+<header class="site-header"><a class="brand" href="/">Tatsujin Travel</a><nav aria-label="Language / 言語 / Langue" class="languages">{(['en','ja','fr'] as const).map(l=><a href={urls[l]} hreflang={l} lang={l} aria-current={l===lang?'page':undefined}>{l.toUpperCase()}</a>)}</nav></header>
+<main>
+  <header class="hero"><p class="eyebrow">{t.region}</p><h1>{t.title}</h1><p class="subtitle">{t.subtitle}</p><span class="duration">{t.duration}</span></header>
+  {settings.countryPhoto && <figure class="country-photo"><img src={photoRoot+settings.countryPhoto} alt="Coastline of Dili, Timor-Leste" decoding="async" fetchpriority="high"/><figcaption>{t.credit} · <a href={creditUrl}>Source</a> · <a href={licenseUrl}>License</a></figcaption></figure>}
+  <nav id="contents" class="toc" aria-label={t.toc}>
+    <h2>{t.toc}</h2>
+    <ol><li><a href="#country">{t.countryTitle}</a></li><li><a href="#visit">{t.visitTitle}</a></li><li><a href="#entry">{t.entryTitle}</a></li><li><a href="#itinerary">{t.tripTitle}</a></li><li><a href="#day-1">{t.dayTitle}</a><ol>{t.sections.map(s=><li><a href={'#'+s.id}>{s.title}</a></li>)}</ol></li><li><a href="#references">{t.sourcesTitle}</a></li></ol>
+  </nav>
+  <article>
+    <section id="country" class="intro"><h2>{t.countryTitle}</h2>{t.country.map(p=><p class="prose">{segments(p).map(x=>x.id?<sup><a href={'#ref-'+x.id}>{x.value}</a></sup>:x.value)}</p>)}</section>
+    <section id="visit"><h2>{t.visitTitle}</h2><ul class="info-list">{t.visit.map(p=><li>{segments(p).map(x=>x.id?<sup><a href={'#ref-'+x.id}>{x.value}</a></sup>:x.value)}</li>)}</ul></section>
+    <section id="entry"><h2>{t.entryTitle}</h2>{t.entry.map(p=><p class="prose">{segments(p).map(x=>x.id?<sup><a href={'#ref-'+x.id}>{x.value}</a></sup>:x.value)}</p>)}<p class="small">{t.updated}</p></section>
+    <section class="editorial-note"><h2>{t.noteTitle}</h2><p>{t.note}</p>{settings.contactUrl && <a href={settings.contactUrl}>{contactLabels[lang]}</a>}</section>
+    <section id="itinerary"><h2>{t.tripTitle}</h2><dl class="trip-grid">{[[t.dateLabel,settings.dates[lang]],[t.outLabel,settings.outbound],[t.returnLabel,settings.returnFlight],[t.stayLabel,settings.hotel]].map(([label,value])=><div><dt>{label}</dt><dd>{value||t.pending}</dd></div>)}</dl></section>
+    <section id="day-1" class="journal"><header class="day-heading"><p class="eyebrow">TRAVEL JOURNAL / DAY 01</p><h2>{t.dayTitle}</h2></header>
+      {t.sections.map(s=><section id={s.id} class="chapter"><h3>{s.title}</h3>{s.paragraphs.map(p=><p class="prose">{segments(p).map(x=>x.id?<sup><a href={'#ref-'+x.id}>{x.value}</a></sup>:x.value)}</p>)}
+        {photos[s.id]?.length>0 && <div class="gallery">{photos[s.id].map(p=><figure class={p.layout==='half'?'half':'wide'}><img src={photoRoot+'day-01/'+p.file} alt={p.alt[lang]} loading="lazy" decoding="async"/><figcaption>{p.caption?.[lang]}</figcaption></figure>)}</div>}
+      </section>)}
+      <p class="next">{t.next}</p>
+      <div class="journal-navigation">
+        <a href="#contents" class="back-to-contents">
+          ↑ {{ en: "Back to contents", ja: "目次に戻る", fr: "Retour au sommaire" }[lang]}
+        </a>
+      </div>
+    </section>
+    <section id="references"><h2>{t.sourcesTitle}</h2><ol class="references">{sources.map(s=><li id={'ref-'+s.id}><a href={s.url}>{s.title}</a>{s.extra?.map(x=><> · <a href={x.url}>{x.title}</a></>)}</li>)}</ol></section>
+  </article>
+</main>
+<footer><a href="/">Tatsujin Travel</a><span>© {year} Tatsujin Travel</span></footer>
+</body>
+</html>
+<style>
+  :global(*){box-sizing:border-box} :global(html){scroll-behavior:smooth} :global(body){margin:0;background:#faf9f6;color:#262a2a;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.85} :global(a){color:inherit;text-underline-offset:4px} :global(a:focus-visible){outline:2px solid #326866;outline-offset:4px} :global(section[id]),:global(li[id]){scroll-margin-top:24px} .site-header{display:flex;justify-content:space-between;align-items:center;padding:20px clamp(18px,5vw,70px);border-bottom:1px solid #deddd6} .brand{font-weight:600;letter-spacing:.04em;text-decoration:none}.languages{display:flex;gap:14px;font-size:.85rem}.languages a{text-decoration:none;color:#626a69}.languages a[aria-current]{font-weight:700;color:#1c3635;text-decoration:underline} main{max-width:1050px;margin:auto;padding:0 24px 72px} .hero{text-align:center;padding:65px 0 40px}.eyebrow{font-size:.73rem;font-weight:650;letter-spacing:.15em;color:#326866}.hero h1,h2,h3{font-family:Georgia,'Noto Serif JP','Yu Mincho',serif;font-weight:500;line-height:1.35}.hero h1{font-size:clamp(2.35rem,6vw,4.8rem);margin:12px 0}.subtitle{font-size:clamp(1rem,2.5vw,1.3rem);color:#56605c}.duration{font-size:.85rem;border-top:1px solid #aaa;padding-top:10px}.country-photo,.gallery figure{margin:0}.country-photo img{width:100%;max-height:600px;object-fit:contain;display:block}figcaption{font-size:.77rem;color:#626a69;margin-top:7px;line-height:1.6} .toc,article{max-width:760px;margin:40px auto}.toc{border-block:1px solid #d7d9d3;padding:20px 0}.toc h2{font:600 .83rem system-ui;letter-spacing:.1em}.toc ol{padding-left:1.5rem;margin:8px 0}.toc a{text-decoration:none}.toc a:hover{text-decoration:underline}.toc li{margin:6px 0}.toc ol ol{font-size:.9rem;color:#505a58}section{margin:0 0 44px}h2{font-size:clamp(1.6rem,3.5vw,2.4rem);margin:0 0 20px}h3{font-size:clamp(1.4rem,3vw,1.9rem);margin:0 0 20px}.prose{margin:0 0 1.2em;line-height:1.95}.intro .prose:first-of-type::first-letter{float:left;font:500 4.3em/.85 Georgia,'Yu Mincho',serif;color:#326866;padding:8px 10px 0 0} sup{font-size:.7em;line-height:0;color:#326866}sup a{text-decoration:none}.info-list{padding-left:1.25rem}.info-list li{margin-bottom:12px}.small,.references{font-size:.85rem;color:#626a69}.editorial-note{border-left:2px solid #75928a;padding:10px 20px;background:#f1f2ed;font-size:.9rem}.editorial-note h2{font:600 1rem system-ui}.trip-grid{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid #d7d9d3;margin:0}.trip-grid div{padding:18px 10px}.trip-grid dt{font-size:.78rem;color:#626a69}.trip-grid dd{margin:0;font-weight:500}.day-heading{border-top:1px solid #a5b1a8;padding-top:32px;margin-bottom:36px}.chapter{margin:0 0 50px}.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:25px 0}.gallery .wide{grid-column:1/-1}.gallery img{width:100%;height:auto;display:block}.gallery figcaption:empty{display:none}.next{border-top:1px solid #d7d9d3;padding-top:22px;color:#326866;font-weight:600}.references{overflow-wrap:anywhere;padding-left:1.5rem}.references li{margin-bottom:10px}footer{border-top:1px solid #d7d9d3;padding:24px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.82rem;color:#626a69}@media(max-width:540px){main{padding-inline:19px}.hero{padding-top:45px}.trip-grid,.gallery{grid-template-columns:1fr}.gallery .wide{grid-column:auto}}@media(prefers-reduced-motion:reduce){:global(html){scroll-behavior:auto}}
+.journal-navigation {
+  display: flex;
+  justify-content: center;
+  margin: 40px 0;
+}
+
+.back-to-contents {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 24px;
+  border: 1px solid #d7d9d3;
+  border-radius: 30px;
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: background-color 0.2s;
+}
+
+.back-to-contents:hover {
+  background-color: #eeefe9;
+}
+
+#contents {
+  scroll-margin-top: 24px;
+}
+</style>

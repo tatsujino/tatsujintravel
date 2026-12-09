@@ -1,0 +1,16 @@
+{
+  "dates": {"en":"", "ja":"", "fr":""},
+  "hotel":"",
+  "outbound":"Aero Dili · DPS → DIL · 13:25",
+  "returnFlight":"",
+  "contactUrl":"",
+  "countryPhoto":"",
+  "photos": {
+    "departure": [],
+    "flight": [],
+    "arrival": [],
+    "walk": [],
+    "taxi": [],
+    "hostel": []
+  }
+}

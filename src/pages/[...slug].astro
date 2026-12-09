@@ -15,22 +15,24 @@ export function getStaticPaths() {
     { eager: true }
   );
 
-  return destinations.map((destination) => {
+  return destinations
+    .filter((destination) => destination.slug !== "timor-leste/dili")
+    .map((destination) => {
 
-    const path =
-      `../content/blog/${destination.slug}.md`;
+      const path =
+        `../content/blog/${destination.slug}.md`;
 
-    return {
-      params: {
-        slug: destination.slug,
-      },
-      props: {
-        destination,
-        post: articles[path],
-      },
-    };
+      return {
+        params: {
+          slug: destination.slug,
+        },
+        props: {
+          destination,
+          post: articles[path],
+        },
+      };
 
-  });
+    });
 
 }
 

@@ -3,7 +3,7 @@ export const site = {
   name: "TATSUJIN TRAVEL.",
   author: "Tatsuto Goto",
 
-  instagram: "",
+  instagram: "https://www.instagram.com/treasurehunter_gt/",
   youtube: "https://www.youtube.com/@ustasdgoto",
 };
 

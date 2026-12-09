@@ -1,0 +1,88 @@
+[
+  {
+    "id": 1,
+    "title": "Government of Timor-Leste — About",
+    "url": "https://timor-leste.gov.tl/?lang=en&p=547"
+  },
+  {
+    "id": 2,
+    "title": "Government of Timor-Leste — Constitution",
+    "url": "https://timor-leste.gov.tl/?cat=37&lang=en"
+  },
+  {
+    "id": 3,
+    "title": "United Nations — Timor-Leste’s history at a glance",
+    "url": "https://unmit.unmissions.org/en/timor-lestes-history-at-a-glance"
+  },
+  {
+    "id": 4,
+    "title": "UNICEF Timor-Leste — Annual Report 2024, p. 6",
+    "url": "https://www.unicef.org/timorleste/media/7806/file/UNICEF%20Timor%20Leste%202024%20annual%20report_full%20version_English.pdf.pdf"
+  },
+  {
+    "id": 5,
+    "title": "World Bank — Timor-Leste: Overview",
+    "url": "https://www.worldbank.org/ext/en/country/timor-leste"
+  },
+  {
+    "id": 6,
+    "title": "Asian Development Bank — Timor-Leste: In-Depth",
+    "url": "https://www.adb.org/where-we-work/timor-leste/overview",
+    "extra": [
+      {
+        "title": "ASEAN — Admission of Timor-Leste, 26 October 2025",
+        "url": "https://asean.org/forging-a-new-era-timor-leste-admitted-into-asean/"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Timor-Leste Tourism — Dili / attractions / travel planning",
+    "url": "https://timorleste.tl/destinations/dili",
+    "extra": [
+      {
+        "title": "Attractions",
+        "url": "https://timorleste.tl/destinations/attractions"
+      },
+      {
+        "title": "Plan your trip",
+        "url": "https://timorleste.tl/plan-your-trip"
+      },
+      {
+        "title": "Mount Ramelau",
+        "url": "https://timorleste.tl/destinations/mount-ramelau"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Timor-Leste Customs Authority — Obtaining a Visa",
+    "url": "https://customs.gov.tl/travelers/obtaining-a-visa/"
+  },
+  {
+    "id": 9,
+    "title": "Timor-Leste Tourism — Arrival Card & Customs e-Declaration",
+    "url": "https://timorleste.tl/plan-your-trip/arrival-card"
+  },
+  {
+    "id": 10,
+    "title": "Banco Central de Timor-Leste — Banknotes in Circulation / Coins in Circulation",
+    "url": "https://bancocentral.tl/currency/b_in_c/",
+    "extra": [
+      {
+        "title": "Coins in circulation",
+        "url": "https://www.bancocentral.tl/currency/co_in_c/"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "title": "Australian Government — Smartraveller: Timor-Leste",
+    "url": "https://www.smartraveller.gov.au/destinations/asia/timor-leste"
+  },
+  {
+    "id": 12,
+    "title": "Timor-Leste Tourism — Estátua do Presidente Nicolau Lobato",
+    "url": "https://timorleste.tl/destinations/attractions/estatua-do-presidente-nicolau-lobato"
+  }
+]
