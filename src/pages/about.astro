@@ -46,7 +46,119 @@ import Photo from "../components/Photo.astro";
       </div>
 
     </section>
+<!-- ======================================
+     PLACES I'VE EXPLORED
+======================================= -->
 
+<section class="about-section">
+
+  <p class="section-label">01 / TRAVEL</p>
+
+  <h2>Places I've Explored.</h2>
+
+  <div class="travel-stats">
+
+    <div>
+      <span class="stat-number">17</span>
+      <span class="stat-label">Countries & regions</span>
+    </div>
+
+    <div>
+      <span class="stat-number">24</span>
+      <span class="stat-label">Total visits</span>
+    </div>
+
+  </div>
+
+  <div class="travel-region">
+
+    <h3>Asia</h3>
+
+    <p>
+      Tajikistan · Uzbekistan · Kazakhstan ·
+      China · Hong Kong · Vietnam ·
+      Taiwan <sup>×2</sup> ·
+      South Korea <sup>×3</sup> ·
+      Sri Lanka · India ·
+      Philippines <sup>×2</sup> ·
+      Timor-Leste ·
+      Singapore <sup>×2</sup> ·
+      Indonesia
+    </p>
+
+  </div>
+
+  <div class="travel-region">
+
+    <h3>North America</h3>
+
+    <p>United States <sup>×3</sup></p>
+
+  </div>
+
+  <div class="travel-region">
+
+    <h3>Oceania</h3>
+
+    <p>Papua New Guinea · Australia</p>
+
+  </div>
+
+</section>
+
+
+<!-- ======================================
+     CURRENTLY READING
+======================================= -->
+
+<section class="about-section">
+
+  <p class="section-label">02 / BOOKS</p>
+
+  <h2>Currently Reading.</h2>
+
+  <p class="reading-intro">
+    Exploring the world through ideas,
+    as well as journeys.
+  </p>
+
+  <div class="book-list">
+
+    <article class="book">
+
+      <span class="book-number">01</span>
+
+      <div>
+        <h3>Why Nations Fail</h3>
+
+        <p class="book-subtitle">
+          The Origins of Power, Prosperity, and Poverty
+        </p>
+
+        <p class="book-author">
+          Daron Acemoglu & James A. Robinson
+        </p>
+      </div>
+
+    </article>
+
+    <article class="book">
+
+      <span class="book-number">02</span>
+
+      <div>
+        <h3>Development as Freedom</h3>
+
+        <p class="book-author">
+          Amartya Sen
+        </p>
+      </div>
+
+    </article>
+
+  </div>
+
+</section>
   </main>
 
 </Layout>
@@ -99,5 +211,159 @@ import Photo from "../components/Photo.astro";
     }
 
   }
+/* ======================================
+   ABOUT — TRAVEL & READING
+======================================= */
 
+.about-section {
+  max-width: 1100px;
+  margin: 70px auto;
+  padding-top: 45px;
+  border-top: 1px solid var(--line);
+}
+
+.section-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.about-section h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  margin: 0 0 30px;
+}
+
+/* Travel statistics */
+
+.travel-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+  margin: 35px 0 45px;
+}
+
+.stat-number {
+  display: block;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3rem, 7vw, 5rem);
+  line-height: 1.2;
+  font-weight: 400;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  margin-top: 8px;
+}
+
+/* Visited destinations */
+
+.travel-region {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 24px;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+}
+
+.travel-region h3 {
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin: 5px 0 0;
+}
+
+.travel-region p {
+  font-size: 1.05rem;
+  line-height: 2;
+  margin: 0;
+}
+
+.travel-region sup {
+  font-size: 0.65rem;
+  color: var(--muted);
+  margin-left: 2px;
+}
+
+/* Currently reading */
+
+.reading-intro {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-bottom: 35px;
+}
+
+.book {
+  display: grid;
+  grid-template-columns: 45px 1fr;
+  gap: 18px;
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+}
+
+.book-number {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  padding-top: 7px;
+}
+
+.book h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 400;
+  margin: 0 0 8px;
+}
+
+.book-subtitle {
+  font-size: 0.95rem;
+  font-style: italic;
+  line-height: 1.6;
+  margin: 0 0 10px;
+}
+
+.book-author {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+  .about-section {
+    margin: 45px auto;
+    padding-top: 30px;
+  }
+
+  .travel-region {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .travel-region p {
+    font-size: 0.95rem;
+  }
+
+  .travel-stats {
+    gap: 15px;
+  }
+
+  .book {
+    grid-template-columns: 25px 1fr;
+    gap: 12px;
+  }
+
+}
 </style>
