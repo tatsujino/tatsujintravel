@@ -53,6 +53,27 @@ const featuredStories = destinations.filter(
 
         <h1>Discover the world.</h1>
 
+        <div class="destination-tools">
+
+          <input
+            type="search"
+            id="destination-search"
+            class="destination-search"
+            placeholder="Search destinations..."
+            aria-label="Search destinations"
+            autocomplete="off"
+          />
+
+          <p
+            id="destination-count"
+            class="destination-count"
+            aria-live="polite"
+          >
+            {destinations.length} destinations
+          </p>
+
+        </div>
+
         <div class="destination-list">
 
           {
@@ -72,9 +93,13 @@ const featuredStories = destinations.filter(
                     {destination.country}
                   </span>
 
-                  <span class="destination-city">
-                    {destination.city}
-                  </span>
+                  {
+                    destination.country !== destination.city && (
+                      <span class="destination-city">
+                        {destination.city}
+                      </span>
+                    )
+                  }
                 </button>
 
                 <a
@@ -219,7 +244,48 @@ const featuredStories = destinations.filter(
       const buttons = document.querySelectorAll(
         ".destination-focus"
       );
+      const searchInput = document.getElementById(
+        "destination-search"
+      );
 
+      const destinationCount = document.getElementById(
+        "destination-count"
+      );
+
+      const destinationRows = document.querySelectorAll(
+  ".destination-row"
+      );
+
+      searchInput?.addEventListener("input", () => {
+
+        const query = searchInput.value
+          .trim()
+          .toLowerCase();
+
+        let visibleCount = 0;
+
+        destinationRows.forEach((row) => {
+
+          const text = row.textContent.toLowerCase();
+
+          const matches = text.includes(query);
+
+          row.hidden = !matches;
+
+          if (matches) {
+            visibleCount++;
+          }
+
+        });
+
+        if (destinationCount) {
+          destinationCount.textContent =
+            `${visibleCount} ${visibleCount === 1
+              ? "destination"
+              : "destinations"}`;
+        }
+
+      });
       const token = container?.dataset.token;
 
       const C = window.Cesium;
@@ -578,9 +644,62 @@ const featuredStories = destinations.filter(
     line-height: 1.15;
     margin: 0 0 30px;
   }
+  .destination-tools {
+    margin-bottom: 16px;
+  }
 
+  .destination-search {
+    display: block;
+    box-sizing: border-box;
+
+    width: 100%;
+    padding: 12px 14px;
+
+    border: 1px solid var(--line);
+    border-radius: 0;
+
+    background: transparent;
+    color: inherit;
+
+    font-family: inherit;
+    font-size: 0.85rem;
+
+    outline: none;
+
+    transition: border-color 0.2s;
+  }
+
+  .destination-search::placeholder {
+    color: var(--muted);
+  }
+
+  .destination-search:focus {
+    border-color: #555;
+  }
+
+  .destination-count {
+    margin: 12px 0 0;
+
+    color: var(--muted);
+    font-size: 0.65rem;
+
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .destination-row[hidden] {
+    display: none;
+  }
   .destination-list {
     border-top: 1px solid var(--line);
+
+    max-height: 410px;
+    overflow-y: auto;
+
+    padding-right: 12px;
+
+    scrollbar-width: thin;
+    scrollbar-color: #bdbab3 transparent;
   }
 
   .destination-row {
