@@ -1,9 +1,13 @@
 {
-  "dates": {"en":"", "ja":"", "fr":""},
-  "hotel":"",
-  "outbound":"Aero Dili · DPS → DIL · 13:25",
-  "returnFlight":"",
-  "contactUrl":"",
+  "dates": {
+    "en": "",
+    "ja": "",
+    "fr": ""
+  },
+  "hotel": "",
+  "outbound": "Aero Dili · DPS → DIL · 13:25",
+  "returnFlight": "",
+  "contactUrl": "",
   "countryPhoto": "country-coast.jpg",
   "photos": {
     "departure": [
@@ -21,12 +25,317 @@
           "ja": "次の目的地はディリ。",
           "fr": "Prochaine destination : Dili."
         }
+      },
+      {
+        "file": "day-01/Aerodilifromdnp.jpg",
+        "after": 3,
+        "layout": "wide",
+        "alt": {
+          "en": "Aero Dili at Bali airport.",
+          "ja": "バリ島の空港にて、Aero Dili.",
+          "fr": "Aero Dili à l’aéroport de Bali."
+        },
+        "caption": {
+          "en": "Aero Dili at Bali airport.",
+          "ja": "バリ島の空港にて、Aero Dili.",
+          "fr": "Aero Dili à l’aéroport de Bali."
+        }
       }
     ],
-    "flight": [],
-    "arrival": [],
-    "walk": [],
-    "taxi": [],
-    "hostel": []
+    "flight": [
+      {
+        "file": "day-01/intheaerodili.jpg",
+        "after": 1,
+        "layout": "wide",
+        "alt": {
+          "en": "My exit-row seat.",
+          "ja": "今回の非常口席。",
+          "fr": "Ma place près de l’issue de secours."
+        },
+        "caption": {
+          "en": "My exit-row seat.",
+          "ja": "今回の非常口席。",
+          "fr": "Ma place près de l’issue de secours."
+        }
+      },
+      {
+        "file": "day-01/goodbyebali_2026.jpg",
+        "after": 2,
+        "layout": "wide",
+        "alt": {
+          "en": "Goodbye, Bali.",
+          "ja": "ありがとう、バリ島。",
+          "fr": "Au revoir, Bali."
+        },
+        "caption": {
+          "en": "Goodbye, Bali.",
+          "ja": "ありがとう、バリ島。",
+          "fr": "Au revoir, Bali."
+        }
+      },
+      {
+        "file": "day-01/meat_aerodili_1.jpg",
+        "after": 3,
+        "layout": "wide",
+        "alt": {
+          "en": "Lunch on Aero Dili.",
+          "ja": "Aero Diliの機内食。",
+          "fr": "Repas à bord d’Aero Dili."
+        },
+        "caption": {
+          "en": "Lunch on Aero Dili.",
+          "ja": "Aero Diliの機内食。",
+          "fr": "Repas à bord d’Aero Dili."
+        }
+      }
+    ],
+    "arrival": [
+      {
+        "file": "day-01/justlandeddili.jpg",
+        "after": 1,
+        "layout": "half",
+        "alt": {
+          "en": "Just landed in Dili.",
+          "ja": "ディリに到着。",
+          "fr": "Tout juste arrivé à Dili."
+        },
+        "caption": {
+          "en": "Just landed in Dili.",
+          "ja": "ディリに到着。",
+          "fr": "Tout juste arrivé à Dili."
+        }
+      },
+      {
+        "file": "day-01/dilipresidentnicolau.png",
+        "after": 1,
+        "layout": "half",
+        "alt": {
+          "en": "Presidente Nicolau Lobato International Airport.",
+          "ja": "プレジデンテ・ニコラウ・ロバト国際空港。",
+          "fr": "Aéroport international Presidente Nicolau Lobato."
+        },
+        "caption": {
+          "en": "Presidente Nicolau Lobato International Airport.",
+          "ja": "プレジデンテ・ニコラウ・ロバト国際空港。",
+          "fr": "Aéroport international Presidente Nicolau Lobato."
+        }
+      },
+      {
+        "file": "day-01/airportbuilding_dili.png",
+        "after": 5,
+        "layout": "wide",
+        "alt": {
+          "en": "The airport terminal.",
+          "ja": "空港ターミナルの外観。",
+          "fr": "Le terminal de l’aéroport."
+        },
+        "caption": {
+          "en": "The airport terminal.",
+          "ja": "空港ターミナルの外観。",
+          "fr": "Le terminal de l’aéroport."
+        }
+      }
+    ],
+    "walk": [
+      {
+        "file": "day-01/therearenotaxi_dili.png",
+        "after": 1,
+        "layout": "wide",
+        "alt": {
+          "en": "No taxis in sight.",
+          "ja": "タクシーが見当たらない。",
+          "fr": "Pas un taxi en vue."
+        },
+        "caption": {
+          "en": "No taxis in sight.",
+          "ja": "タクシーが見当たらない。",
+          "fr": "Pas un taxi en vue."
+        }
+      },
+      {
+        "file": "day-01/goodbyesun_dili1.jpg",
+        "after": 2,
+        "layout": "wide",
+        "alt": {
+          "en": "Evening light in Dili.",
+          "ja": "ディリの夕暮れ。",
+          "fr": "Lumière du soir à Dili."
+        },
+        "caption": {
+          "en": "Evening light in Dili.",
+          "ja": "ディリの夕暮れ。",
+          "fr": "Lumière du soir à Dili."
+        }
+      },
+      {
+        "file": "day-01/runnningman_dili1.jpg",
+        "after": 3,
+        "layout": "wide",
+        "alt": {
+          "en": "An evening run.",
+          "ja": "夕暮れのランニング。",
+          "fr": "Un jogging en fin de journée."
+        },
+        "caption": {
+          "en": "An evening run.",
+          "ja": "夕暮れのランニング。",
+          "fr": "Un jogging en fin de journée."
+        }
+      },
+      {
+        "file": "day-01/nicolau.png",
+        "after": 4,
+        "layout": "wide",
+        "alt": {
+          "en": "The Nicolau Lobato statue.",
+          "ja": "ニコラウ・ロバト像。",
+          "fr": "La statue de Nicolau Lobato."
+        },
+        "caption": {
+          "en": "The Nicolau Lobato statue.",
+          "ja": "ニコラウ・ロバト像。",
+          "fr": "La statue de Nicolau Lobato."
+        }
+      }
+    ],
+    "taxi": [
+      {
+        "file": "day-01/statuenikolai_yellow.jpg",
+        "after": 1,
+        "layout": "wide",
+        "alt": {
+          "en": "A yellow taxi pulls up.",
+          "ja": "目の前に止まった黄色いタクシー。",
+          "fr": "Un taxi jaune s’arrête."
+        },
+        "caption": {
+          "en": "A yellow taxi pulls up.",
+          "ja": "目の前に止まった黄色いタクシー。",
+          "fr": "Un taxi jaune s’arrête."
+        }
+      },
+      {
+        "file": "day-01/intheyellowtaxi.jpg",
+        "after": 3,
+        "layout": "wide",
+        "alt": {
+          "en": "Inside the yellow taxi.",
+          "ja": "黄色いタクシーの車内。",
+          "fr": "À bord du taxi jaune."
+        },
+        "caption": {
+          "en": "Inside the yellow taxi.",
+          "ja": "黄色いタクシーの車内。",
+          "fr": "À bord du taxi jaune."
+        }
+      },
+      {
+        "file": "day-01/cathedral_dili.jpg",
+        "after": 4,
+        "layout": "wide",
+        "alt": {
+          "en": "Immaculate Conception Cathedral.",
+          "ja": "無原罪の御宿り大聖堂。",
+          "fr": "Cathédrale de l’Immaculée-Conception."
+        },
+        "caption": {
+          "en": "Immaculate Conception Cathedral.",
+          "ja": "無原罪の御宿り大聖堂。",
+          "fr": "Cathédrale de l’Immaculée-Conception."
+        }
+      }
+    ],
+    "hostel": [
+      {
+        "file": "day-01/roadtohostel_diliside.png",
+        "after": 2,
+        "layout": "wide",
+        "alt": {
+          "en": "A lane on the way to the hostel.",
+          "ja": "ホステルへ向かう路地。",
+          "fr": "Une ruelle en direction de l’auberge."
+        },
+        "caption": {
+          "en": "A lane on the way to the hostel.",
+          "ja": "ホステルへ向かう路地。",
+          "fr": "Une ruelle en direction de l’auberge."
+        }
+      },
+      {
+        "file": "day-01/roadtohostelwithdog_dili.png",
+        "after": 3,
+        "layout": "wide",
+        "alt": {
+          "en": "The dogs along the way.",
+          "ja": "路地で出会った犬たち。",
+          "fr": "Les chiens rencontrés en chemin."
+        },
+        "caption": {
+          "en": "The dogs along the way.",
+          "ja": "路地で出会った犬たち。",
+          "fr": "Les chiens rencontrés en chemin."
+        }
+      },
+      {
+        "file": "day-01/dattera_dilihostel.jpg",
+        "after": 4,
+        "layout": "wide",
+        "alt": {
+          "en": "The hostel entrance.",
+          "ja": "ホステルの入り口。",
+          "fr": "L’entrée de l’auberge."
+        },
+        "caption": {
+          "en": "The hostel entrance.",
+          "ja": "ホステルの入り口。",
+          "fr": "L’entrée de l’auberge."
+        }
+      },
+      {
+        "file": "day-01/hostel_lobby_dili.jpg",
+        "after": 5,
+        "layout": "wide",
+        "alt": {
+          "en": "The reception area.",
+          "ja": "宿のチェックインスペース。",
+          "fr": "L’espace d’accueil de l’auberge."
+        },
+        "caption": {
+          "en": "The reception area.",
+          "ja": "宿のチェックインスペース。",
+          "fr": "L’espace d’accueil de l’auberge."
+        }
+      },
+      {
+        "file": "day-01/hostel_bed_dili.jpg",
+        "after": 7,
+        "layout": "half",
+        "alt": {
+          "en": "My bed for the night.",
+          "ja": "今夜のベッド。",
+          "fr": "Mon lit pour la nuit."
+        },
+        "caption": {
+          "en": "My bed for the night.",
+          "ja": "今夜のベッド。",
+          "fr": "Mon lit pour la nuit."
+        }
+      },
+      {
+        "file": "day-01/hostel_dili_haetataki.jpg",
+        "after": 7,
+        "layout": "half",
+        "alt": {
+          "en": "An electric insect racket.",
+          "ja": "電気式の虫取りラケット。",
+          "fr": "Une raquette électrique anti-insectes."
+        },
+        "caption": {
+          "en": "An electric insect racket.",
+          "ja": "電気式の虫取りラケット。",
+          "fr": "Une raquette électrique anti-insectes."
+        }
+      }
+    ]
   }
 }
